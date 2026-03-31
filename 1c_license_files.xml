@@ -1,0 +1,543 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zabbix_export>
+    <version>7.0</version>
+    <template_groups>
+        <template_group>
+            <uuid>ee9eb2cc7db04ba59956d7c72a2fabdb</uuid>
+            <name>Templates/1C</name>
+        </template_group>
+    </template_groups>
+    <templates>
+        <template>
+            <uuid>97a90f78c5634821af594e4684be2750</uuid>
+            <template>1C License Files</template>
+            <name>1C License Files</name>
+            <description>Мониторинг файлов программных лицензий 1С</description>
+            <groups>
+                <group>
+                    <name>Templates/1C</name>
+                </group>
+            </groups>
+            <items>
+                <item>
+                    <uuid>d1dcdeb1e7fa4d34972a6cfb184ea747</uuid>
+                    <name>[1С/Лицензии] Число клиентских лицензий</name>
+                    <type>DEPENDENT</type>
+                    <key>1c.licenses.clients</key>
+                    <delay>0</delay>
+                    <history>90d</history>
+                    <preprocessing>
+                        <step>
+                            <type>REGEX</type>
+                            <parameters>
+                                <parameter>summary:\d+:(\d+)</parameter>
+                                <parameter>\1</parameter>
+                            </parameters>
+                        </step>
+                    </preprocessing>
+                    <master_item>
+                        <key>1c.licenses.info</key>
+                    </master_item>
+                    <tags>
+                        <tag>
+                            <tag>Application</tag>
+                            <value>[1С] Программные лицензии</value>
+                        </tag>
+                    </tags>
+                </item>
+                <item>
+                    <uuid>5f74df3e41234d3a9535e1c7ad284a8d</uuid>
+                    <name>[1C/Лицензии] Количество файлов лицензий</name>
+                    <key>1c.licenses.count</key>
+                    <delay>30m</delay>
+                    <description>Количество *.lic файлов в хранилище лицензий.</description>
+                    <tags>
+                        <tag>
+                            <tag>Application</tag>
+                            <value>[1С] Программные лицензии</value>
+                        </tag>
+                    </tags>
+                    <triggers>
+                        <trigger>
+                            <uuid>bfccb88403fc403b955005f4a7198d0d</uuid>
+                            <expression>change(/1C License Files/1c.licenses.count)&lt;&gt;0</expression>
+                            <recovery_mode>NONE</recovery_mode>
+                            <name>[1C/Лицензии] Изменилось количество файлов лицензий</name>
+                            <opdata>Кол-во: {ITEM.LASTVALUE1}</opdata>
+                            <priority>INFO</priority>
+                            <description>Изменилось количество файлов *.lic в хранилище лицензий.</description>
+                            <manual_close>YES</manual_close>
+                            <tags>
+                                <tag>
+                                    <tag>Application</tag>
+                                    <value>[1С] Программные лицензии</value>
+                                </tag>
+                            </tags>
+                        </trigger>
+                    </triggers>
+                </item>
+                <item>
+                    <uuid>c703a035ba204695aaf048a975c9f6bc</uuid>
+                    <name>[1C/Лицензии] Хэш набора файлов лицензий</name>
+                    <key>1c.licenses.fingerprint</key>
+                    <delay>30m</delay>
+                    <history>1d</history>
+                    <value_type>TEXT</value_type>
+                    <trends>0</trends>
+                    <description>Хэш от списка файлов лицензий (*.lic) с учётом имени, размера и mtime.
+Используется для фиксации переактиваций / замены / удаления лицензий.</description>
+                    <tags>
+                        <tag>
+                            <tag>Application</tag>
+                            <value>[1С] Программные лицензии</value>
+                        </tag>
+                    </tags>
+                </item>
+                <item>
+                    <uuid>4612337f3844471dbe32e1edee3f933a</uuid>
+                    <name>[1С/Лицензии] Сводная информация</name>
+                    <key>1c.licenses.info</key>
+                    <delay>1h</delay>
+                    <history>0</history>
+                    <value_type>TEXT</value_type>
+                    <trends>0</trends>
+                    <tags>
+                        <tag>
+                            <tag>Application</tag>
+                            <value>[1С] Информация</value>
+                        </tag>
+                        <tag>
+                            <tag>Application</tag>
+                            <value>[1С] Программные лицензии</value>
+                        </tag>
+                    </tags>
+                </item>
+                <item>
+                    <uuid>0dd0620b472a47d3aa30c38f6f8dda50</uuid>
+                    <name>[1С/Лицензии] Метаданные лицензий</name>
+                    <key>1c.licenses.meta</key>
+                    <delay>6h</delay>
+                    <history>7d</history>
+                    <value_type>TEXT</value_type>
+                    <trends>0</trends>
+                    <description>Агрегированные метаданные по всем файлам лицензий 1C (PIN-код, номер, компания) в формате JSON.</description>
+                    <timeout>300s</timeout>
+                    <tags>
+                        <tag>
+                            <tag>Application</tag>
+                            <value>[1С] Программные лицензии</value>
+                        </tag>
+                    </tags>
+                </item>
+                <item>
+                    <uuid>2efeecb154fd42d9948024874bca7436</uuid>
+                    <name>[1C/Лицензии] Самый новый файл лицензии</name>
+                    <key>1c.licenses.newest_file</key>
+                    <delay>30m</delay>
+                    <history>7d</history>
+                    <value_type>TEXT</value_type>
+                    <trends>0</trends>
+                    <description>Имя *.lic файла с максимальным временем изменения (mtime).
+Используется в событиях как указание на новую/переактивированную лицензию.</description>
+                    <tags>
+                        <tag>
+                            <tag>Application</tag>
+                            <value>[1С] Программные лицензии</value>
+                        </tag>
+                    </tags>
+                </item>
+                <item>
+                    <uuid>fb94e69c8db4467a86d8ec7bc8525243</uuid>
+                    <name>[1С/Лицензии] Число серверных лицензий</name>
+                    <type>DEPENDENT</type>
+                    <key>1c.licenses.servers</key>
+                    <delay>0</delay>
+                    <history>90d</history>
+                    <preprocessing>
+                        <step>
+                            <type>REGEX</type>
+                            <parameters>
+                                <parameter>summary:(\d+):(\d+)</parameter>
+                                <parameter>\1</parameter>
+                            </parameters>
+                        </step>
+                    </preprocessing>
+                    <master_item>
+                        <key>1c.licenses.info</key>
+                    </master_item>
+                    <tags>
+                        <tag>
+                            <tag>Application</tag>
+                            <value>[1С] Программные лицензии</value>
+                        </tag>
+                    </tags>
+                </item>
+                <item>
+                    <uuid>6aeda3765d4a44da8f5201d4a80da805</uuid>
+                    <name>[1С/Лицензии] Статус ring license list</name>
+                    <key>1c.licenses.status</key>
+                    <delay>15m</delay>
+                    <history>7d</history>
+                    <value_type>TEXT</value_type>
+                    <trends>0</trends>
+                    <description>Глобальный статус получения списка лицензий через ring (с учётом диск-кэша в скрипте). Используется для подавления лавины LLD-триггеров при проблемах ring/Git-Bash fork.</description>
+                    <tags>
+                        <tag>
+                            <tag>Application</tag>
+                            <value>[1С] Программные лицензии</value>
+                        </tag>
+                    </tags>
+                    <triggers>
+                        <trigger>
+                            <uuid>7269110d9dda42f18415d446988de80b</uuid>
+                            <expression>last(/1C License Files/1c.licenses.status)&lt;&gt;&quot;OK&quot;</expression>
+                            <name>[1C/Лицензии] Ошибка получения списка лицензий ring (license list)</name>
+                            <opdata>Ошибка: {ITEM.LASTVALUE1}</opdata>
+                            <priority>AVERAGE</priority>
+                            <manual_close>YES</manual_close>
+                            <tags>
+                                <tag>
+                                    <tag>Application</tag>
+                                    <value>[1C] Программные лицензии</value>
+                                </tag>
+                            </tags>
+                        </trigger>
+                    </triggers>
+                </item>
+            </items>
+            <discovery_rules>
+                <discovery_rule>
+                    <uuid>0546039dd86c4c109c838839eca2fc9c</uuid>
+                    <name>[1C/Лицензии] Файлы лицензий</name>
+                    <key>1c.licenses.discovery</key>
+                    <delay>1h</delay>
+                    <item_prototypes>
+                        <item_prototype>
+                            <uuid>e7e07d5beecf4888a86c73f58b60ac7c</uuid>
+                            <name>[1С/Лицензии] Состояние файла лицензии ({#FILE})</name>
+                            <key>1c.license.check[{#FILE}]</key>
+                            <delay>30m</delay>
+                            <value_type>TEXT</value_type>
+                            <trends>0</trends>
+                            <timeout>120s</timeout>
+                            <tags>
+                                <tag>
+                                    <tag>Application</tag>
+                                    <value>[1С] Программные лицензии</value>
+                                </tag>
+                            </tags>
+                            <trigger_prototypes>
+                                <trigger_prototype>
+                                    <uuid>823b75d89d87493bb2e658ca80ff1dc0</uuid>
+                                    <expression>find(/1C License Files/1c.license.check[{#FILE}],#3,&quot;eq&quot;,&quot;NOT_FOUND_IN_RING&quot;)=1</expression>
+                                    <name>[1C/Лицензии] Лицензия ({#FILE}) не найдена в ring</name>
+                                    <opdata>Статус: {ITEM.LASTVALUE1}</opdata>
+                                    <priority>WARNING</priority>
+                                    <description>Файл {#FILE} обнаружен файловой системой/LLD, но ring license list не вернул соответствие PIN/REG.
+Причины: неверный путь/хранилище, права доступа, вмешательство AV, повреждение окружения ring, нестандартный вывод ring.</description>
+                                    <manual_close>YES</manual_close>
+                                    <dependencies>
+                                        <dependency>
+                                            <name>[1C/Лицензии] Ошибка получения списка лицензий ring (license list)</name>
+                                            <expression>last(/1C License Files/1c.licenses.status)&lt;&gt;&quot;OK&quot;</expression>
+                                        </dependency>
+                                    </dependencies>
+                                    <tags>
+                                        <tag>
+                                            <tag>component</tag>
+                                            <value>license</value>
+                                        </tag>
+                                        <tag>
+                                            <tag>file</tag>
+                                            <value>{#FILE}</value>
+                                        </tag>
+                                        <tag>
+                                            <tag>reason</tag>
+                                            <value>not_found_in_ring</value>
+                                        </tag>
+                                        <tag>
+                                            <tag>scope</tag>
+                                            <value>1С</value>
+                                        </tag>
+                                    </tags>
+                                </trigger_prototype>
+                                <trigger_prototype>
+                                    <uuid>e7819a2818134bc185540b882d1d111a</uuid>
+                                    <expression>find(/1C License Files/1c.license.check[{#FILE}],#1,&quot;eq&quot;,&quot;MISMATCH_HW&quot;)=1</expression>
+                                    <name>[1C/Лицензии] Лицензия ({#FILE}) не соответствует оборудованию</name>
+                                    <opdata>Статус: {ITEM.LASTVALUE1}</opdata>
+                                    <priority>AVERAGE</priority>
+                                    <description>Проверка ring вернула код 1: параметры компьютера отличаются от зафиксированных при активации.
+Частые причины: клонирование VM, замена CPU/диска/контроллера, смена UUID/BIOS, перенос лицензии.</description>
+                                    <manual_close>YES</manual_close>
+                                    <dependencies>
+                                        <dependency>
+                                            <name>[1C/Лицензии] Ошибка получения списка лицензий ring (license list)</name>
+                                            <expression>last(/1C License Files/1c.licenses.status)&lt;&gt;&quot;OK&quot;</expression>
+                                        </dependency>
+                                    </dependencies>
+                                    <tags>
+                                        <tag>
+                                            <tag>component</tag>
+                                            <value>license</value>
+                                        </tag>
+                                        <tag>
+                                            <tag>file</tag>
+                                            <value>{#FILE}</value>
+                                        </tag>
+                                        <tag>
+                                            <tag>reason</tag>
+                                            <value>mismatch_hw</value>
+                                        </tag>
+                                        <tag>
+                                            <tag>scope</tag>
+                                            <value>1С</value>
+                                        </tag>
+                                    </tags>
+                                </trigger_prototype>
+                                <trigger_prototype>
+                                    <uuid>fdc6aed632004eb59fa0874cbfc43cea</uuid>
+                                    <expression>find(/1C License Files/1c.license.check[{#FILE}],#3,&quot;regexp&quot;,&quot;^INVALID_RC_&quot;)=1</expression>
+                                    <name>[1C/Лицензии] Ошибка проверки ring для ({#FILE})</name>
+                                    <opdata>Статус: {ITEM.LASTVALUE1}</opdata>
+                                    <priority>AVERAGE</priority>
+                                    <description>ring license validate вернул неизвестный код возврата (не 0/1/2).
+Требуется посмотреть первопричину в логах ring/консольном выводе и окружении.</description>
+                                    <manual_close>YES</manual_close>
+                                    <dependencies>
+                                        <dependency>
+                                            <name>[1C/Лицензии] Ошибка получения списка лицензий ring (license list)</name>
+                                            <expression>last(/1C License Files/1c.licenses.status)&lt;&gt;&quot;OK&quot;</expression>
+                                        </dependency>
+                                    </dependencies>
+                                    <tags>
+                                        <tag>
+                                            <tag>component</tag>
+                                            <value>license</value>
+                                        </tag>
+                                        <tag>
+                                            <tag>file</tag>
+                                            <value>{#FILE}</value>
+                                        </tag>
+                                        <tag>
+                                            <tag>reason</tag>
+                                            <value>invalid_rc</value>
+                                        </tag>
+                                        <tag>
+                                            <tag>scope</tag>
+                                            <value>1С</value>
+                                        </tag>
+                                    </tags>
+                                </trigger_prototype>
+                                <trigger_prototype>
+                                    <uuid>1ccf3b0636b741aa9457c12cb2e84840</uuid>
+                                    <expression>find(/1C License Files/1c.license.check[{#FILE}],#1,&quot;eq&quot;,&quot;CORRUPTED_OR_UNREADABLE&quot;)=1</expression>
+                                    <name>[1C/Лицензии] Файл лицензии ({#FILE}) повреждён/не читается</name>
+                                    <opdata>Статус: {ITEM.LASTVALUE1}</opdata>
+                                    <priority>HIGH</priority>
+                                    <description>Файл программной лицензии 1С {#FILE} повреждён.
+CORRUPTED_DECODE — ring пропускает файл из-за ошибки декодирования (битый/нечитаемый .lic).</description>
+                                    <manual_close>YES</manual_close>
+                                    <dependencies>
+                                        <dependency>
+                                            <name>[1C/Лицензии] Ошибка получения списка лицензий ring (license list)</name>
+                                            <expression>last(/1C License Files/1c.licenses.status)&lt;&gt;&quot;OK&quot;</expression>
+                                        </dependency>
+                                    </dependencies>
+                                    <tags>
+                                        <tag>
+                                            <tag>component</tag>
+                                            <value>license</value>
+                                        </tag>
+                                        <tag>
+                                            <tag>file</tag>
+                                            <value>{#FILE}</value>
+                                        </tag>
+                                        <tag>
+                                            <tag>reason</tag>
+                                            <value>corrupted</value>
+                                        </tag>
+                                        <tag>
+                                            <tag>scope</tag>
+                                            <value>1С</value>
+                                        </tag>
+                                    </tags>
+                                </trigger_prototype>
+                            </trigger_prototypes>
+                        </item_prototype>
+                        <item_prototype>
+                            <uuid>e907c721f12f4491b3a8f1e917218ec3</uuid>
+                            <name>[1С/Лицензии] Владелец лицензии ({#FILE})</name>
+                            <type>DEPENDENT</type>
+                            <key>1c.license.company[{#FILE}]</key>
+                            <delay>0</delay>
+                            <value_type>TEXT</value_type>
+                            <trends>0</trends>
+                            <preprocessing>
+                                <step>
+                                    <type>JSONPATH</type>
+                                    <parameters>
+                                        <parameter>$.data[&quot;{#FILE}&quot;].company</parameter>
+                                    </parameters>
+                                </step>
+                            </preprocessing>
+                            <master_item>
+                                <key>1c.licenses.meta</key>
+                            </master_item>
+                            <tags>
+                                <tag>
+                                    <tag>Application</tag>
+                                    <value>[1С] Программные лицензии</value>
+                                </tag>
+                            </tags>
+                        </item_prototype>
+                        <item_prototype>
+                            <uuid>82aac91b80ca409aa1626c4062512206</uuid>
+                            <name>[1С/Лицензии] Срок действия ({#FILE})</name>
+                            <type>DEPENDENT</type>
+                            <key>1c.license.deadline[{#FILE}]</key>
+                            <delay>0</delay>
+                            <value_type>TEXT</value_type>
+                            <trends>0</trends>
+                            <status>DISABLED</status>
+                            <discover>NO_DISCOVER</discover>
+                            <preprocessing>
+                                <step>
+                                    <type>REGEX</type>
+                                    <parameters>
+                                        <parameter>{#FILE}:\w+:(.*)</parameter>
+                                        <parameter>\1</parameter>
+                                    </parameters>
+                                </step>
+                            </preprocessing>
+                            <master_item>
+                                <key>1c.licenses.info</key>
+                            </master_item>
+                            <tags>
+                                <tag>
+                                    <tag>Application</tag>
+                                    <value>[1С] Программные лицензии</value>
+                                </tag>
+                            </tags>
+                        </item_prototype>
+                        <item_prototype>
+                            <uuid>308943a70ae249afb4977fd5bab96c42</uuid>
+                            <name>[1С/Лицензии] Регистрационный номер ({#FILE})</name>
+                            <type>DEPENDENT</type>
+                            <key>1c.license.number[{#FILE}]</key>
+                            <delay>0</delay>
+                            <value_type>CHAR</value_type>
+                            <trends>0</trends>
+                            <preprocessing>
+                                <step>
+                                    <type>JSONPATH</type>
+                                    <parameters>
+                                        <parameter>$.data[&quot;{#FILE}&quot;].number</parameter>
+                                    </parameters>
+                                </step>
+                            </preprocessing>
+                            <master_item>
+                                <key>1c.licenses.meta</key>
+                            </master_item>
+                            <tags>
+                                <tag>
+                                    <tag>Application</tag>
+                                    <value>[1С] Программные лицензии</value>
+                                </tag>
+                            </tags>
+                        </item_prototype>
+                        <item_prototype>
+                            <uuid>0e6ea8b4d0ec4c3f917db8352399372b</uuid>
+                            <name>[1С/Лицензии] Использованный пин-код ({#FILE})</name>
+                            <type>DEPENDENT</type>
+                            <key>1c.license.pin[{#FILE}]</key>
+                            <delay>0</delay>
+                            <value_type>CHAR</value_type>
+                            <trends>0</trends>
+                            <preprocessing>
+                                <step>
+                                    <type>JSONPATH</type>
+                                    <parameters>
+                                        <parameter>$.data[&quot;{#FILE}&quot;].pin</parameter>
+                                    </parameters>
+                                </step>
+                                <step>
+                                    <type>JAVASCRIPT</type>
+                                    <parameters>
+                                        <parameter>var s = value.toString().replace(/\D/g, '');
+if (s.length === 15) {
+    return s.replace(/(\d{3})(?=\d)/g, '$1-');
+}
+return value;</parameter>
+                                    </parameters>
+                                </step>
+                            </preprocessing>
+                            <master_item>
+                                <key>1c.licenses.meta</key>
+                            </master_item>
+                            <tags>
+                                <tag>
+                                    <tag>Application</tag>
+                                    <value>[1С] Программные лицензии</value>
+                                </tag>
+                            </tags>
+                        </item_prototype>
+                        <item_prototype>
+                            <uuid>9573c27bc1164091a20ea905f77e1e08</uuid>
+                            <name>[1С/Лицензии] Тип лицензии ({#FILE})</name>
+                            <type>DEPENDENT</type>
+                            <key>1c.license.type[{#FILE}]</key>
+                            <delay>0</delay>
+                            <value_type>TEXT</value_type>
+                            <trends>0</trends>
+                            <preprocessing>
+                                <step>
+                                    <type>REGEX</type>
+                                    <parameters>
+                                        <parameter>{#FILE}:(\w+)</parameter>
+                                        <parameter>\1</parameter>
+                                    </parameters>
+                                </step>
+                            </preprocessing>
+                            <master_item>
+                                <key>1c.licenses.info</key>
+                            </master_item>
+                            <tags>
+                                <tag>
+                                    <tag>Application</tag>
+                                    <value>[1С] Программные лицензии</value>
+                                </tag>
+                            </tags>
+                        </item_prototype>
+                    </item_prototypes>
+                </discovery_rule>
+            </discovery_rules>
+        </template>
+    </templates>
+    <triggers>
+        <trigger>
+            <uuid>505c608ea0084f34a6b0f31d6df215e5</uuid>
+            <expression>change(/1C License Files/1c.licenses.fingerprint)&lt;&gt;0
+and
+last(/1C License Files/1c.licenses.newest_file)&lt;&gt;&quot;&quot;</expression>
+            <recovery_mode>NONE</recovery_mode>
+            <name>[1C/Лицензии] Изменился набор/состояние файлов лицензий</name>
+            <opdata>Новый/изменённый файл: {ITEM.LASTVALUE2}</opdata>
+            <priority>INFO</priority>
+            <description>Изменился набор файлов программных лицензий 1С.
+Возможные причины:
+- переактивация лицензии
+- замена файла лицензии
+- удаление или добавление *.lic
+
+Последний добавленный/изменённый файл: {ITEM.LASTVALUE2}</description>
+            <manual_close>YES</manual_close>
+            <tags>
+                <tag>
+                    <tag>Application</tag>
+                    <value>[1C] Программные лицензии</value>
+                </tag>
+            </tags>
+        </trigger>
+    </triggers>
+</zabbix_export>
